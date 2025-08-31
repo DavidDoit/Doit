@@ -302,4 +302,39 @@
         }
     });
 </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var diasNoDisponibles = {{ dias_no_disponibles|safe }};
+        var mensaje = document.getElementById('mensaje-dia-no-disponible');
+        var helperText = document.querySelector('.fecha-helper-text span');
+        
+        flatpickr("#calendario-reserva-experto", {
+            dateFormat: 'Y-m-d',
+            locale: 'es',
+            disable: diasNoDisponibles,
+            minDate: 'today',
+            disableMobile: true,
+            onChange: function(selectedDates, dateStr, instance) {
+                if (diasNoDisponibles.includes(dateStr)) {
+                    mensaje.style.display = 'block';
+                    setTimeout(() => mensaje.style.display = 'none', 4000);
+                    instance.clear();
+                    helperText.innerHTML = 'Selecciona la fecha haciendo clic en el campo de arriba';
+                } else if (selectedDates.length > 0) {
+                    helperText.innerHTML = '✓ Fecha seleccionada: ' + selectedDates[0].toLocaleDateString('es-ES', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                }
+            }
+        });
+    });
+</script>
+
 {% endblock %}
